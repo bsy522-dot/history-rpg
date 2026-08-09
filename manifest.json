@@ -1,7 +1,7 @@
 {
   "name": "한국사 영웅전",
   "short_name": "한국사RPG",
-  "description": "한국사 영웅전 v31.0 — 고조선 4챕터 택티컬 RPG. 천문역법시뮬레이터Canvas12절기6축Radar+전설무기도감Canvas12무기6축Bar+외교사신단관리기Canvas8사신네트워크+지형효과분석기Canvas8지형4축Radar+신화전설아카이브Canvas10신화히트맵+국력변천타임라인Canvas6시대라인차트+특기스킬트리Canvas4영웅8스킬트리+문명발전지수Canvas6축반원게이지+360퀴즈+264업적+다크모드+PWA",
+  "description": "한국사 영웅전 v32.0 — 고조선 4챕터 택티컬 RPG. 고대선박해전도감Canvas8종6축Radar+왕릉건축시뮬레이터Canvas10종5축Bar+고대교육제도비교기Canvas8종6축Radar+세력별경제체계분석기Canvas6세력Radar오버레이+전투진영배치시뮬Canvas8진형8축히트맵+고대무예무술관Canvas10종6축Radar+세력문화유산갤러리Canvas8유산5축히트맵+종합왕국통치력대시보드Canvas8KPI반원게이지+375퀴즈+276업적+다크모드+PWA",
   "lang": "ko",
   "categories": ["games", "education"],
   "start_url": "./index.html",
@@ -676,6 +676,54 @@
       "short_name": "문명발전",
       "url": "./korean-rpg-v7.html?open=civIndex",
       "description": "6축 반원게이지 문명발전 Canvas"
+    },
+    {
+      "name": "고대 선박 해전 도감",
+      "short_name": "선박해전",
+      "url": "./korean-rpg-v7.html?open=shipBattle",
+      "description": "8종 고대 선박 6축 Radar Canvas"
+    },
+    {
+      "name": "왕릉 건축 시뮬레이터",
+      "short_name": "왕릉건축",
+      "url": "./korean-rpg-v7.html?open=royalTomb",
+      "description": "10종 왕릉 5축 Bar Canvas"
+    },
+    {
+      "name": "고대 교육제도 비교기",
+      "short_name": "교육제도",
+      "url": "./korean-rpg-v7.html?open=eduSystem",
+      "description": "8종 교육기관 6축 Radar Canvas"
+    },
+    {
+      "name": "세력별 경제체계 분석기",
+      "short_name": "경제체계",
+      "url": "./korean-rpg-v7.html?open=econSystem",
+      "description": "6세력 6축 경제 Radar Canvas"
+    },
+    {
+      "name": "전투 진영배치 시뮬",
+      "short_name": "진영배치",
+      "url": "./korean-rpg-v7.html?open=battleFormation",
+      "description": "8진형 8축 히트맵 Canvas"
+    },
+    {
+      "name": "고대 무예 무술관",
+      "short_name": "무예무술",
+      "url": "./korean-rpg-v7.html?open=martialArts",
+      "description": "10종 고대 무예 6축 Radar Canvas"
+    },
+    {
+      "name": "세력 문화유산 갤러리",
+      "short_name": "문화유산",
+      "url": "./korean-rpg-v7.html?open=heritage",
+      "description": "8대 문화유산 5축 히트맵 Canvas"
+    },
+    {
+      "name": "종합 왕국 통치력 대시보드",
+      "short_name": "왕국통치",
+      "url": "./korean-rpg-v7.html?open=govDash",
+      "description": "8KPI 반원게이지 왕국 통치력 Canvas"
     }
   ]
 }
