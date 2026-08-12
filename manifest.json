@@ -1,7 +1,7 @@
 {
   "name": "한국사 영웅전",
   "short_name": "한국사RPG",
-  "description": "한국사 영웅전 v32.0 — 고조선 4챕터 택티컬 RPG. 고대선박해전도감Canvas8종6축Radar+왕릉건축시뮬레이터Canvas10종5축Bar+고대교육제도비교기Canvas8종6축Radar+세력별경제체계분석기Canvas6세력Radar오버레이+전투진영배치시뮬Canvas8진형8축히트맵+고대무예무술관Canvas10종6축Radar+세력문화유산갤러리Canvas8유산5축히트맵+종합왕국통치력대시보드Canvas8KPI반원게이지+375퀴즈+276업적+다크모드+PWA",
+  "description": "한국사 영웅전 v33.0 — 고조선 4챕터 택티컬 RPG. 고대농경기술계보도Canvas10종6축Radar+세력별군사훈련소Canvas6세력8훈련히트맵+고대의복염색공방Canvas10종5축Bar+왕실궁궐방어체계Canvas8단계동심원+고대의례음악합주관Canvas10종6축Radar+전투사기변동시뮬레이터Canvas12R라인차트+고대수공예기술도감Canvas10종6축Radar+종합문명발전지수대시보드Canvas8KPI반원게이지+390퀴즈+288업적+다크모드+PWA",
   "lang": "ko",
   "categories": ["games", "education"],
   "start_url": "./index.html",
@@ -724,6 +724,54 @@
       "short_name": "왕국통치",
       "url": "./korean-rpg-v7.html?open=govDash",
       "description": "8KPI 반원게이지 왕국 통치력 Canvas"
+    },
+    {
+      "name": "고대 농경기술 계보도",
+      "short_name": "농경기술",
+      "url": "./korean-rpg-v7.html?open=farmTech",
+      "description": "10종 농경기술 6축 Radar Canvas"
+    },
+    {
+      "name": "세력별 군사훈련소",
+      "short_name": "군사훈련",
+      "url": "./korean-rpg-v7.html?open=militaryDrill",
+      "description": "6세력 8훈련 프로그램 히트맵 Canvas"
+    },
+    {
+      "name": "고대 의복 염색 공방",
+      "short_name": "염색공방",
+      "url": "./korean-rpg-v7.html?open=dyeWorkshop",
+      "description": "10종 천연 염료 5축 Bar Canvas"
+    },
+    {
+      "name": "왕실 궁궐 방어체계",
+      "short_name": "궁궐방어",
+      "url": "./korean-rpg-v7.html?open=fortDefense",
+      "description": "8단계 방어 계층 동심원 Canvas"
+    },
+    {
+      "name": "고대 의례음악 합주관",
+      "short_name": "의례음악",
+      "url": "./korean-rpg-v7.html?open=ritualMusic",
+      "description": "10종 전통악기 6축 Radar Canvas"
+    },
+    {
+      "name": "전투 사기변동 시뮬레이터",
+      "short_name": "사기변동",
+      "url": "./korean-rpg-v7.html?open=battleMorale",
+      "description": "12라운드 아군vs적군 사기 라인차트 Canvas"
+    },
+    {
+      "name": "고대 수공예 기술 도감",
+      "short_name": "수공예",
+      "url": "./korean-rpg-v7.html?open=craftEncyclo",
+      "description": "10종 고대 공예 6축 Radar Canvas"
+    },
+    {
+      "name": "종합 문명발전 지수 대시보드",
+      "short_name": "문명발전",
+      "url": "./korean-rpg-v7.html?open=civIndex",
+      "description": "8KPI 반원게이지 문명발전 Canvas"
     }
   ]
 }

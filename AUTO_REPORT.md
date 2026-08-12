@@ -1529,3 +1529,54 @@ python -m http.server 8765
 - AUTO_REPORT.md 갱신
 - git commit + push 완료
 
+
+---
+
+## [AUTO] 2026-08-12 history-rpg v33.0
+
+### 1차: 벤치마킹 + 분석
+- **대상**: 영걸전, 문명(Civilization), 에이지 오브 엠파이어
+- **분석 결과**:
+  - 영걸전: 농경/경제 시스템, 내정 시뮬레이션 → history-rpg에 농경기술 계보도, 군사훈련소 추가
+  - 문명: 문명발전 지수, 기술 트리, 도시 방어 → 종합 문명발전 지수 대시보드, 궁궐 방어체계 추가
+  - 에이지 오브 엠파이어: 전투 사기, 수공예, 군사훈련 → 사기변동 시뮬, 수공예 도감 추가
+- **열위점 8개 해결**:
+  1. 농경 시뮬레이션 부재 → 10종 농경기술 계보도 Canvas 620x400
+  2. 군사 훈련 시스템 부재 → 6세력×8훈련 히트맵 Canvas 640x400
+  3. 문화 의복/염색 콘텐츠 부재 → 10종 염색 공방 Canvas 620x400
+  4. 궁궐 방어 시뮬 부재 → 8단계 동심원 방어체계 Canvas 620x400
+  5. 음악/악기 백과 부재 → 10종 전통악기 합주관 Canvas 620x400
+  6. 전투 사기 시스템 부재 → 12라운드 사기변동 라인차트 Canvas 620x400
+  7. 수공예 기술 콘텐츠 부재 → 10종 수공예 도감 Canvas 620x400
+  8. 문명 종합 평가 부재 → 8KPI 반원게이지 대시보드 Canvas 620x400
+
+### 2차: 개발팀 전체 투입
+- **v33_patch.js**: 신규 (833줄, 자기완결형 IIFE 패치 모듈)
+  - 고대 농경기술 계보도: 10종(화전/관개/이앙/휴한/간작/우경/퇴비/수전/쟁기/종자) 6축 Radar Canvas 620x400, 클릭 순환, S~D등급
+  - 세력별 군사훈련소 시뮬레이터: 6세력(고조선/고구려/백제/신라/가야/부여)×8훈련 히트맵 Canvas 640x400, 최강 훈련 표시
+  - 고대 의복 염색 공방: 10종(쪽/홍화/치자/소목/감즙/자초/황벽/먹/녹반/백반) 5축 Bar Canvas 620x400, 색상 시각화
+  - 왕실 궁궐 방어체계 분석기: 8단계(외성/해자/옹성/성문/치성/내성/경비대/비밀통로) 동심원 Canvas 620x400
+  - 고대 의례음악 합주관: 10종(거문고/가야금/대금/피리/장구/편종/해금/북/소/생황) 6축 Radar Canvas 620x400
+  - 전투 사기변동 시뮬레이터: 12라운드 아군vs적군 사기 듀얼 라인차트 Canvas 620x400, 전투결과 판정
+  - 고대 수공예 기술 도감: 10종(토기/철기/옥기/직조/칠기/금속/목공/석기/가죽/도자) 6축 Radar Canvas 620x400
+  - 종합 문명발전 지수 대시보드: 8KPI(농경/군사/예술/외교/기술/종교/교역/교육) 반원게이지 4x2 Canvas 620x400, 가중 종합 S~D등급
+  - 퀴즈 v33 +15문 (375→390): 농경/염색/악기/방어/공예 문제
+  - 업적 +12 (276→288): farm_master/drill_viewer/dye_artist/fort_inspector/ritual_musician/morale_strategist/craft_explorer/civ_analyst/quiz_5/quiz_10/quiz_perfect/v33_complete
+  - SFX 16종 Web Audio API
+  - 키보드 Shift+Q/W/E/R/T/Y/U/I/9
+  - 기존 네비바에 9버튼 append (하단 네비바 신규생성 없음 - UI불가침 규칙 준수)
+
+### 3차: 품질팀 검증
+- **JS 문법**: node --check PASS (833줄)
+- **JSON 검증**: manifest.json PASS (126 shortcuts)
+- **외부 CDN**: 0건 PASS
+- **개인정보**: 0건 PASS
+- **하단 고정 네비바 신설**: 0건 PASS (기존 네비바 탐지 코드만 존재)
+- **UI 불가침 규칙**: 준수 (기존 nav-bar에 append)
+
+### 4차: 마무리
+- index.html: v33.0 SEO 전면 갱신 (title/desc/keywords/OG/Twitter/JSON-LD)
+- sw.js: v32→v33 (krpg-v33 캐시, v33_patch.js PRECACHE+자동주입)
+- manifest.json: v33.0 설명+shortcuts 8종 추가 (총126종)
+- AUTO_REPORT.md 갱신
+- git commit + push 완료
