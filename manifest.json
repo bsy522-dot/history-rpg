@@ -1,7 +1,7 @@
 {
   "name": "한국사 영웅전",
   "short_name": "한국사RPG",
-  "description": "한국사 영웅전 v33.0 — 고조선 4챕터 택티컬 RPG. 고대농경기술계보도Canvas10종6축Radar+세력별군사훈련소Canvas6세력8훈련히트맵+고대의복염색공방Canvas10종5축Bar+왕실궁궐방어체계Canvas8단계동심원+고대의례음악합주관Canvas10종6축Radar+전투사기변동시뮬레이터Canvas12R라인차트+고대수공예기술도감Canvas10종6축Radar+종합문명발전지수대시보드Canvas8KPI반원게이지+390퀴즈+288업적+다크모드+PWA",
+  "description": "한국사 영웅전 v34.0 — 고조선 4챕터 택티컬 RPG. 도자기도감Canvas10종6축Radar+첩보전시뮬레이터Canvas네트워크그래프+함정공학도감Canvas10종5축Bar+혼례외교시뮬레이터Canvas관계네트워크+수렵도감Canvas10종6축Radar+왕권정통성분석Canvas8KPI반원게이지+약초의학도감Canvas10종5축Bar+기술혁신대시보드Canvas8KPI반원게이지+405퀴즈+300업적+다크모드+PWA",
   "lang": "ko",
   "categories": ["games", "education"],
   "start_url": "./index.html",
@@ -772,6 +772,54 @@
       "short_name": "문명발전",
       "url": "./korean-rpg-v7.html?open=civIndex",
       "description": "8KPI 반원게이지 문명발전 Canvas"
+    },
+    {
+      "name": "도자기 도감",
+      "short_name": "도자기",
+      "url": "./korean-rpg-v7.html?open=potteryEncyclo",
+      "description": "10종 고대 도자기 6축 Radar Canvas"
+    },
+    {
+      "name": "첩보전 시뮬레이터",
+      "short_name": "첩보전",
+      "url": "./korean-rpg-v7.html?open=espionSim",
+      "description": "첩자 네트워크 그래프 Canvas"
+    },
+    {
+      "name": "함정 공학 도감",
+      "short_name": "함정공학",
+      "url": "./korean-rpg-v7.html?open=trapEngineer",
+      "description": "10종 고대 함정 5축 Bar Canvas"
+    },
+    {
+      "name": "혼례 외교 시뮬레이터",
+      "short_name": "혼례외교",
+      "url": "./korean-rpg-v7.html?open=marriageDiplo",
+      "description": "세력간 혼례 관계 네트워크 Canvas"
+    },
+    {
+      "name": "수렵 도감",
+      "short_name": "수렵",
+      "url": "./korean-rpg-v7.html?open=huntTech",
+      "description": "10종 수렵 기술 6축 Radar Canvas"
+    },
+    {
+      "name": "왕권 정통성 분석",
+      "short_name": "왕권정통성",
+      "url": "./korean-rpg-v7.html?open=royalLegit",
+      "description": "8KPI 왕권 정통성 반원게이지 Canvas"
+    },
+    {
+      "name": "약초 의학 도감",
+      "short_name": "약초의학",
+      "url": "./korean-rpg-v7.html?open=herbMedicine",
+      "description": "10종 약초 5축 Bar Canvas"
+    },
+    {
+      "name": "기술혁신 대시보드",
+      "short_name": "기술혁신",
+      "url": "./korean-rpg-v7.html?open=techInnovation",
+      "description": "8KPI 기술혁신 반원게이지 Canvas"
     }
   ]
 }
