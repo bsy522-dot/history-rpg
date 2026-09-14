@@ -1,6 +1,6 @@
-const CACHE='krpg-v34';
+const CACHE='krpg-v34b';
 const PRECACHE=[
-  './index.html','./korean-rpg-v7.html','./manifest.json',
+  './index.html','./korean-rpg-v7.html','./manifest.json','./hub-back.js',
   './js/config.js','./js/audio.js','./js/story.js','./js/engine.js',
   './js/battle.js','./js/minigames.js','./js/ui.js','./js/v10_patch.js','./js/v11_patch.js','./js/v12_patch.js','./js/v13_patch.js','./js/v14_patch.js','./js/v15_patch.js','./js/v16_patch.js','./js/v17_patch.js','./js/v18_patch.js','./js/v19_patch.js','./js/v20_patch.js','./js/v21_patch.js','./js/v22_patch.js','./js/v23_patch.js','./js/v24_patch.js','./js/v25_patch.js','./js/v26_patch.js','./js/v27_patch.js','./js/v28_patch.js','./js/v29_patch.js','./js/v30_patch.js','./js/v31_patch.js','./js/v32_patch.js','./js/v33_patch.js','./js/v34_patch.js'
 ];

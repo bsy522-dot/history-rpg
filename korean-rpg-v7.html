@@ -195,6 +195,7 @@ canvas{display:block;position:absolute;top:0;left:0}
   .ch-card{max-width:380px}
 }
 </style>
+<script src="hub-back.js"></script>
 </head>
 <body>
 <canvas id="gameCanvas"></canvas>
@@ -418,6 +419,54 @@ if(typeof renderDifficultySelector==='function')renderDifficultySelector();
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js').catch(function(){});
 }
+</script>
+<script>
+/* 폰 뒤로가기(◁) 한 단계 되돌리기 — hub-back 배선 (2026-09-14)
+   거친 화면·메뉴 오버레이만 배선한다.
+   일부러 제외: 전투배치(deploy-screen)·퀵즈·승리·패배 — 닫히면 진행 불가능한 필수 단계. */
+(function(){
+  if(!window.HubBack || !window.MutationObserver) return;
+  /* [id, 열림판정("on"=클래스 on / "d"=인라인 display), 앱 자체 닫기 함수명 또는 null] */
+  var W = [
+    ["menu-overlay",   "on", "toggleMenu"],
+    ["chapter-select", "on", "closeChapterSelect"],
+    ["status-screen",  "d",  "closeStatusScreen"],
+    ["save-screen",    "d",  "closeSaveScreen"],
+    ["shop-screen",    "d",  "closeShop"],
+    ["skill-menu",     "d",  null],
+    ["item-menu",      "d",  null]
+  ];
+  for(var k = 0; k < W.length; k++) wire(W[k][0], W[k][1], W[k][2]);
+  function isOpen(el, kind){
+    if(kind === "on") return el.classList.contains("on");
+    return !!(el.style.display && el.style.display !== "none");
+  }
+  function wire(id, kind, fn){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var tok = null;
+    function close(){
+      tok = null;
+      if(fn && typeof window[fn] === "function"){ window[fn](); return; }
+      el.style.display = "none";
+      el.classList.remove("on");
+      /* 전투 중 스킬/아이템 메뉴는 닫고 원래 행동 메뉴로 되돌린다.
+         G 는 let 으로 선언된 전역 렉시컬 바인딩이라 window.G 로는 안 잡힌다 — 맨이름으로 참조할 것. */
+      try{
+        if(typeof showTacActions === "function" && typeof G !== "undefined" && G && G.tac){
+          showTacActions(G.tac.selUnit);
+        }
+      }catch(e){}
+    }
+    function sync(){
+      var open = isOpen(el, kind);
+      if(open && !tok){ tok = HubBack.push(id, close); }
+      else if(!open && tok){ var t = tok; tok = null; HubBack.pop(t); }
+    }
+    new MutationObserver(sync).observe(el, {attributes: true, attributeFilter: ["class", "style"]});
+    sync();
+  }
+})();
 </script>
 </body>
 </html>
