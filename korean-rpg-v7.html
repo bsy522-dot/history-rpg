@@ -194,6 +194,43 @@ canvas{display:block;position:absolute;top:0;left:0}
   #tac-actions{max-width:560px}
   .ch-card{max-width:380px}
 }
+/* ── 폰 전용(≤760px) 화면 수선 2026-09-26 — PC 는 아래 한 줄의 '숨김' 외엔 영향 없음 ── */
+#m-more-btn,#m-dev-toggle,#m-drawer{display:none}
+@media (max-width:760px){
+  /* 첫 화면·챕터 선택: 가운데 정렬 때문에 위(제목)가 잘리던 것 → 위에서부터 쌓고 넘치면 그 안에서 스크롤 */
+  #title-screen,#chapter-select{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:56px 14px 28px;word-break:keep-all;overflow-wrap:anywhere}
+  #title-screen>div{margin:auto 0;max-width:100%}
+  #chapter-select>:first-child{margin-top:auto}
+  #chapter-select>:last-child{margin-bottom:auto}
+  #difficulty-selector{flex-wrap:wrap}
+  /* 플레이 화면: 대화 글 단어 중간 끊김 막기, 왼쪽 위 미니맵이 스테이지 이름을 덮던 것 비키기, '☰ 메뉴' 누름 영역 넓히기 */
+  #dlg-text,#dlg-speaker,#hud{word-break:keep-all;overflow-wrap:anywhere}
+  body:has(#minimap[style*="display: block"]) #hud-stage{padding-left:96px}
+  #hud-info{position:relative}
+  #hud-info::after{content:'';position:absolute;inset:-12px -10px}
+  /* 개발 노트(버전 설명·기능 목록 25줄)는 접어 두고 '개발 노트 ▾' 로 펼침 */
+  #title-screen:not(.m-dev-open) .title-sub,#title-screen:not(.m-dev-open) .title-info{display:none}
+  .title-info{color:#8a8a9a;max-width:100%;line-height:1.9}
+  #title-screen [style*="color:#6a5a3a"],#title-screen [style*="color:#8a7a6a"]{color:#a0907a!important}
+  #m-dev-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;margin-top:14px;padding:6px 16px;border:1px solid #5a4a3a;border-radius:20px;background:rgba(26,20,40,.6);color:#b8a27a;font-family:inherit;font-size:12px;cursor:pointer}
+  #title-screen.m-dev-open #m-dev-toggle .m-caret{transform:rotate(180deg)}
+  .m-caret{display:inline-block;transition:transform .2s}
+  /* 떠 있는 기능 줄 6개(왼쪽 아이콘 기둥 + 바닥 줄 5겹)는 숨기고 '⋯' 서랍 하나로 */
+  #v16-quick-actions,#v17-nav-bar,#v18-nav-bar,#v19-nav-bar,#v20-nav-bar,body>div[style*="z-index: 137"][style*="position: fixed"]{display:none!important}
+  #m-more-btn{display:flex;position:fixed;top:4px;right:136px;z-index:101;width:32px;height:32px;border-radius:50%;border:1px solid #5a4a3a;background:rgba(26,20,40,.8);color:#FFD700;font-size:18px;font-weight:900;line-height:1;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  #m-more-btn::after{content:'';position:absolute;inset:-6px}
+  body.m-drawer-open #m-more-btn{display:none}
+  #m-drawer.on{display:flex;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);align-items:flex-end;justify-content:center}
+  #m-drawer .m-sheet{width:100%;max-width:560px;max-height:84vh;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(26,20,40,.98),rgba(14,10,24,.99));border-top:2px solid #8a7a5a;border-radius:14px 14px 0 0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));color:#e8dcc8}
+  #m-drawer .m-sheet-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  #m-drawer .m-sheet-head h3{flex:1;min-width:0;color:#FFD700;font-size:15px;letter-spacing:2px;word-break:keep-all}
+  #m-drawer-close{flex:0 0 auto;width:44px;height:44px;border:1px solid #5a4a3a;border-radius:10px;background:#2a2438;color:#e8dcc8;font-size:18px;cursor:pointer}
+  #m-drawer-find{display:block;width:100%;min-width:0;min-height:40px;margin-bottom:8px;padding:6px 10px;border:1px solid #5a4a3a;border-radius:8px;background:#0a0608;color:#e8dcc8;font-family:inherit;font-size:13px;-webkit-user-select:text;user-select:text}
+  #m-drawer-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px;align-content:start}
+  #m-drawer-list button{min-width:0;min-height:44px;padding:6px 8px;border:1px solid #3a2a1a;border-radius:8px;background:#1a1418;color:#e8dcc8;font-family:inherit;font-size:12px;text-align:left;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
+  #m-drawer-list button:active{background:#3a2a1a}
+  #m-drawer-empty{grid-column:1/-1;padding:16px;text-align:center;color:#8a7a6a;font-size:12px}
+}
 </style>
 <script src="hub-back.js"></script>
 </head>
@@ -311,6 +348,7 @@ canvas{display:block;position:absolute;top:0;left:0}
       <div id="difficulty-selector"></div>
       <div style="margin-top:16px"><button class="title-btn" onclick="openChapterSelect()" aria-label="새 게임">새 게임</button></div>
       <div><button class="title-btn title-btn2" onclick="openSaveScreen('load');document.getElementById('title-screen').style.display='none'" aria-label="이어하기">이어하기</button></div>
+      <button type="button" id="m-dev-toggle" aria-expanded="false" onclick="var o=document.getElementById('title-screen').classList.toggle('m-dev-open');this.setAttribute('aria-expanded',o?'true':'false')">개발 노트 <span class="m-caret" aria-hidden="true">&#9662;</span></button>
       <div class="title-info">
         &#9656; 4챕터 완전판 (환웅&#8594;단군&#8594;위만&#8594;부여&middot;삼한)<br>
         &#9656; 병종 상성: 궁병 &gt; 보병 &gt; 기마병 &gt; 궁병<br>
@@ -466,6 +504,86 @@ if('serviceWorker' in navigator){
     new MutationObserver(sync).observe(el, {attributes: true, attributeFilter: ["class", "style"]});
     sync();
   }
+})();
+</script>
+<!-- 폰 전용(≤760px) '⋯' 기능 서랍 (2026-09-26 모바일 수선). PC 에선 CSS 로 숨고 스크립트도 아무것도 하지 않는다. -->
+<button type="button" id="m-more-btn" aria-label="기능 모음 열기" aria-haspopup="dialog" aria-controls="m-drawer">&#8943;</button>
+<div id="m-drawer" role="dialog" aria-modal="true" aria-label="기능 모음">
+  <div class="m-sheet">
+    <div class="m-sheet-head"><h3>기능 모음</h3><button type="button" id="m-drawer-close" aria-label="닫기">&#10005;</button></div>
+    <input type="search" id="m-drawer-find" placeholder="찾기 (예: 도감, 외교)" aria-label="기능 찾기" autocomplete="off">
+    <div id="m-drawer-list"></div>
+  </div>
+</div>
+<script>
+/* 떠 있는 기능 줄(왼쪽 아이콘 기둥 v16 + 바닥 줄 v17~v21)을 폰에서는 '⋯' 서랍 하나로.
+   서랍 항목은 원래 버튼을 그대로 누른다(기능·저장은 원래 코드). 게임이 숨겨 둔 줄·버튼은 서랍에도 안 나온다. */
+(function(){
+  var mq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+  var more = document.getElementById('m-more-btn'), drawer = document.getElementById('m-drawer');
+  var list = document.getElementById('m-drawer-list'), find = document.getElementById('m-drawer-find');
+  if(!more || !drawer || !list) return;
+  var IDS = ['v16-quick-actions','v17-nav-bar','v18-nav-bar','v19-nav-bar','v20-nav-bar'];
+  var tok = null;
+  function bars(){
+    var out = [], i, e, s;
+    for(i = 0; i < IDS.length; i++){ e = document.getElementById(IDS[i]); if(e) out.push(e); }
+    for(i = 0; i < document.body.children.length; i++){
+      e = document.body.children[i]; s = e.getAttribute('style') || '';
+      if(e.tagName === 'DIV' && !e.id && /z-index:\s*137/.test(s) && /position:\s*fixed/.test(s)) out.push(e);
+    }
+    return out;
+  }
+  function label(b){
+    var parts = [], n, t, tt;
+    for(n = b.firstChild; n; n = n.nextSibling){ t = (n.textContent || '').replace(/\s+/g, ' ').trim(); if(t) parts.push(t); }
+    t = parts.join(' ');
+    tt = (b.title || b.getAttribute('aria-label') || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+    if(tt && !/[가-힣A-Za-z]/.test(t)) t = (t ? t + ' ' : '') + tt;
+    return t || tt;
+  }
+  function build(){
+    list.innerHTML = '';
+    var bs = bars(), count = 0;
+    bs.forEach(function(bar){
+      if(bar.style.display === 'none') return;
+      var seen = {};
+      Array.prototype.forEach.call(bar.querySelectorAll('button'), function(b){
+        if(b.style.display === 'none' || b.disabled) return;
+        var t = label(b); if(!t || seen[t]) return; seen[t] = 1;
+        var x = document.createElement('button'); x.type = 'button'; x.textContent = t;
+        x.onclick = function(){ close(); b.click(); };
+        list.appendChild(x); count++;
+      });
+    });
+    if(!count){ var p = document.createElement('div'); p.id = 'm-drawer-empty'; p.textContent = '지금 화면에서 쓸 수 있는 기능이 없어요'; list.appendChild(p); }
+  }
+  function filter(){
+    var q = (find.value || '').replace(/\s+/g, '').toLowerCase();
+    Array.prototype.forEach.call(list.querySelectorAll('button'), function(x){
+      x.style.display = (!q || x.textContent.replace(/\s+/g, '').toLowerCase().indexOf(q) >= 0) ? '' : 'none';
+    });
+  }
+  function open(){
+    if(mq && !mq.matches) return;
+    build(); find.value = ''; filter();
+    drawer.classList.add('on'); document.body.classList.add('m-drawer-open');
+    if(window.HubBack && !tok) tok = HubBack.push('m-drawer', function(){ tok = null; close(); });
+  }
+  function close(){
+    drawer.classList.remove('on'); document.body.classList.remove('m-drawer-open');
+    if(tok && window.HubBack){ var t = tok; tok = null; HubBack.pop(t); }
+  }
+  more.addEventListener('click', open);
+  document.getElementById('m-drawer-close').addEventListener('click', close);
+  drawer.addEventListener('click', function(e){ if(e.target === drawer) close(); });
+  find.addEventListener('input', filter);
+  /* 찾기 칸에 치는 글자가 게임 단축키로 새지 않게 */
+  find.addEventListener('keydown', function(e){ e.stopPropagation(); if(e.key === 'Escape') close(); });
+  find.addEventListener('keyup', function(e){ e.stopPropagation(); });
+  find.addEventListener('keypress', function(e){ e.stopPropagation(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && drawer.classList.contains('on')){ e.stopPropagation(); close(); } }, true);
+  if(mq && mq.addEventListener) mq.addEventListener('change', function(){ if(!mq.matches) close(); });
 })();
 </script>
 </body>
