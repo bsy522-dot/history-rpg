@@ -61,7 +61,11 @@ resize();addEventListener('resize',resize);
 function iX(gx,gy){return gx*T+T/2}
 function iY(gx,gy){return gy*T+T/2}
 function g2s(gx,gy){return{x:iX(gx,gy)-(G.camX-C.width/2),y:iY(gx,gy)-(G.camY-C.height/2)}}
-function s2g(sx,sy){const wx=sx+G.camX-C.width/2,wy=sy+G.camY-C.height/2;return{x:Math.floor(wx/T),y:Math.floor(wy/T)}}
+// 탐험 맵 확대 배율(MK): 큰 화면(PC)에서는 맵이 화면의 10%만 차지하던 문제(2026-11-30) — 맵이 화면에 꽉 차게 키운다.
+// 폰처럼 작은 화면은 1 이하로 내려가지 않으므로 기존 동작(PC 아닌 화면)은 그대로다.
+let MK=1;
+function mapFit(mw,mh){const k=Math.min(C.width*.92/(mw*T),(C.height-170)/(mh*T));return Math.max(1,Math.min(3.2,k))}
+function s2g(sx,sy){const wx=(sx-C.width/2)/MK+G.camX,wy=(sy-C.height/2)/MK+G.camY;return{x:Math.floor(wx/T),y:Math.floor(wy/T)}}
 function dTile(gx,gy,col,hl){const s=g2s(gx,gy);X.fillStyle=col;X.fillRect(s.x-T/2,s.y-T/2,T,T);if(hl){X.fillStyle=hl;X.fillRect(s.x-T/2,s.y-T/2,T,T)}}
 function dChar(sx,sy,ch,s=1,flash=false){
   if(!ch.alive){X.globalAlpha=.3}if(flash){X.globalAlpha=.5+Math.sin(Date.now()*.02)*.5}
@@ -76,7 +80,11 @@ function rMap(){
   const mh=map.length,mw=map[0].length;
   X.fillStyle=st.bg||'#0a0608';X.fillRect(0,0,C.width,C.height);
   const ps={x:iX(G.px,G.py),y:iY(G.px,G.py)};
-  G.camX+=(ps.x-G.camX)*.15;G.camY+=(ps.y-G.camY)*.15;
+  MK=mapFit(mw,mh);
+  // 맵 전체가 화면에 들어오면 플레이어가 아니라 맵 중앙을 비춘다(키운 뒤에도 맵이 한가운데 온전히 보이게)
+  const big=MK>1.001,tx=(big&&mw*T*MK<=C.width)?mw*T/2:ps.x,ty=(big&&mh*T*MK<=C.height)?mh*T/2:ps.y;
+  G.camX+=(tx-G.camX)*.15;G.camY+=(ty-G.camY)*.15;
+  X.save();X.translate(C.width/2,C.height/2);X.scale(MK,MK);X.translate(-C.width/2,-C.height/2);X.imageSmoothingEnabled=false;
   for(let gy=0;gy<mh;gy++)for(let gx=0;gx<mw;gx++){
     let col=TC[map[gy][gx]]||'#333';const r=((gx*7+gy*13)%17)/17;
     const br=parseInt(col.slice(1,3),16),bg2=parseInt(col.slice(3,5),16),bb=parseInt(col.slice(5,7),16);
@@ -95,6 +103,7 @@ function rMap(){
   G.npcs?.forEach(n=>{if(n.gone)return;const sv=g2s(n.x,n.y);X.font='18px serif';X.textAlign='center';X.fillText(n.e,sv.x,sv.y-2);X.font='9px sans-serif';X.fillStyle='#FFD700';X.fillText(n.nm,sv.x,sv.y+11)});
   const ps2=g2s(G.px,G.py);
   if(G.party[0]){dChar(ps2.x,ps2.y-4,G.party[0],.85);X.font='9px sans-serif';X.textAlign='center';X.fillStyle='#FFD700';X.fillText(G.party[0].nm,ps2.x,ps2.y+14)}
+  X.restore();
   rMini(map,mw,mh);
 }
 function rMini(map,mw,mh){mmX.fillStyle='#0a0608';mmX.fillRect(0,0,90,90);const tw=90/mw,th=90/mh;for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){mmX.fillStyle=TC[map[y][x]]||'#333';mmX.fillRect(x*tw,y*th,tw+.5,th+.5)}mmX.fillStyle='#FFD700';mmX.fillRect(G.px*tw-1,G.py*th-1,3,3)}

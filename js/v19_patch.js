@@ -762,7 +762,7 @@ var V19_QUIZ=[
 {q:'첩보 네트워크에서 가장 위험도가 높은 임무는?',a:['요인 암살','적진 정찰','문서 탈취','보급로 교란'],c:0},
 {q:'고대 문자 ‘王’의 뜻은?',a:['임금','백성','병사','장군'],c:0},
 {q:'부여의 12월 제천행사인 ‘영고’는 어느 계절에 해당하는가?',a:['가을','봄','여름','겨울'],c:0},
-{q:'왕의 칉령 중 ‘교역 장려령’의 효과는?',a:['경제 수입 +20%','군사력 +25%','백성 만족도 +20%','사기 +30%'],c:0},
+{q:'왕의 칙령 중 ‘교역 장려령’의 효과는?',a:['경제 수입 +20%','군사력 +25%','백성 만족도 +20%','사기 +30%'],c:0},
 {q:'전투 리플레이 분석에서 확인할 수 있는 정보가 아닌 것은?',a:['날씨 정보','턴별 HP 추이','총 피해','최고 콤보'],c:0},
 {q:'신석기의 주요 생활 방식은?',a:['채집과 사냥','농경','무역','공업'],c:0},
 {q:'연개소문의 무예 ‘삼검술’은 몇 자루의 검을 사용하는가?',a:['3','‍2','1','5'],c:0},
@@ -770,7 +770,7 @@ var V19_QUIZ=[
 {q:'첩보 요원을 추가로 춨원하려면 필요한 첩보량은?',a:['30','‍50','10','100'],c:0},
 {q:'고대 문자 ‘弓’의 뜻은?',a:['활','검','창','방패'],c:0},
 {q:'시대 발전기의 최고 단계인 ‘문화융성기’의 버프는?',a:['문화+30%, 공격+10%','공격+20%','방어+30%','보급+25%'],c:0},
-{q:'왕의 칉령 중 ‘통금령’의 부작용은?',a:['경제 -10%','사기 -10%','문화 -5%','없음'],c:0}
+{q:'왕의 칙령 중 ‘통금령’의 부작용은?',a:['경제 -10%','사기 -10%','문화 -5%','없음'],c:0}
 ];
 
 function registerV19Quiz(){
@@ -796,7 +796,7 @@ var V19_ACH=[
 {id:'spy_first',name:'첩보원',desc:'첩보 임무 첫 성공'},
 {id:'glyph_first',name:'문자 해독',desc:'고대 문자 첫 해독'},
 {id:'ritual_first',name:'첫 제천',desc:'제천 의식 첫 수행'},
-{id:'decree_first',name:'첫 칉령',desc:'왕의 칉령 첫 발령'}
+{id:'decree_first',name:'첫 칙령',desc:'왕의 칙령 첫 발령'}
 ];
 
 var v19AchState=[];
@@ -851,7 +851,7 @@ var actions=[
 {label:'🕵️',title:'첩보',fn:function(){renderSpyPanel();document.getElementById('v19-spy').classList.add('on')}},
 {label:'🔤',title:'해독',fn:function(){renderGlyphPanel();document.getElementById('v19-glyph').classList.add('on')}},
 {label:'🌙',title:'달력',fn:function(){renderCalendarPanel();document.getElementById('v19-calendar').classList.add('on')}},
-{label:'👑',title:'칉령',fn:function(){renderDecreePanel();document.getElementById('v19-decree').classList.add('on')}}
+{label:'👑',title:'칙령',fn:function(){renderDecreePanel();document.getElementById('v19-decree').classList.add('on')}}
 ];
 
 actions.forEach(function(a){

@@ -177,8 +177,11 @@ function drawInst(cv){
 var HEROES_10=['단군','환웅','주몽','을지문덕','광개토','연개소문','김유신','선덕여왕','계백','대조영'];
 var COMPAT_DATA=[];
 (function(){
-  for(var i=0;i<10;i++){COMPAT_DATA[i]=[];
-    for(var j=0;j<10;j++){
+  // (2026-11-30) 행을 먼저 모두 만든다 — 예전에는 COMPAT_DATA[j][i] 대칭 대입 때 아직 없는 행(j>i)을 건드려
+  //  로드 때 TypeError 가 나고 이 패치의 나머지(버튼 등록)가 통째로 중단됐다.
+  for(var i=0;i<10;i++){COMPAT_DATA[i]=[];}
+  for(var i=0;i<10;i++){
+    for(var j=i;j<10;j++){
       if(i===j)COMPAT_DATA[i][j]=100;
       else{var base=40+Math.abs((i*7+j*13)%61);COMPAT_DATA[i][j]=Math.min(98,base);COMPAT_DATA[j][i]=COMPAT_DATA[i][j]}
     }
@@ -586,7 +589,7 @@ var ACH_V28=[
   {id:'diplomat',name:'외교 문서관',desc:'외교문서 10종 열람'},
   {id:'training_optimizer',name:'훈련 최적화사',desc:'훈련 스케줄 10영웅 완료'},
   {id:'defense_architect',name:'방어 건축가',desc:'방어시설 8종 모두 확인'},
-  {id:'quiz_v28_master',name:'v28 퀵즈 마스터',desc:'v28 퀵즈 15문 모두 정답'},
+  {id:'quiz_v28_master',name:'v28 퀴즈 마스터',desc:'v28 퀴즈 15문 모두 정답'},
   {id:'v28_explorer',name:'v28 탐험가',desc:'v28 8기능 모두 열람'},
   {id:'v28_complete',name:'v28 완전정복',desc:'v28 모든 콘텐츠 완료'},
   {id:'history_scholar_v28',name:'역사 학자 v28',desc:'v28 전체 성적 S등급'}
@@ -612,7 +615,7 @@ function buildPanels(){
     {id:'treaty',label:'📜 외교문서',title:'고대 외교 문서관',sub:'10조약 5축 영향력 Bar',build:buildTreaty,sfx:sfxTreaty},
     {id:'sched',label:'📋 훈련',title:'영웅 훈련 스케줄러',sub:'10영웅 주간 5축 Radar',build:buildSched,sfx:sfxSched},
     {id:'defense',label:'🏰 방어망',title:'고대 방어시설 네트워크',sub:'8시설 커버리지 네트워크',build:buildDefense,sfx:sfxDefense},
-    {id:'quiz28',label:'❓ 퀵즈v28',title:'퀵즈 v28',sub:'15문항 (총 315문)',build:buildQuiz28,sfx:sfxQuiz28}
+    {id:'quiz28',label:'❓ 퀴즈v28',title:'퀴즈 v28',sub:'15문항 (총 315문)',build:buildQuiz28,sfx:sfxQuiz28}
   ];
 
   sections.forEach(function(sec){
@@ -773,7 +776,7 @@ function buildQuiz28(wrap){
   function showQ(){
     if(idx>=QUIZ_V28.length){
       var grade=score>=14?'S':score>=12?'A':score>=10?'B':score>=7?'C':'D';
-      qDiv.innerHTML='<h3 style="color:#FFD700;font-size:20px;margin:20px 0">퀵즈 v28 완료!</h3>'+
+      qDiv.innerHTML='<h3 style="color:#FFD700;font-size:20px;margin:20px 0">퀴즈 v28 완료!</h3>'+
         '<p style="color:#cc8844;font-size:16px">'+score+'/'+QUIZ_V28.length+' 정답 ('+grade+'등급)</p>'+
         '<button onclick="this.parentElement.parentElement.querySelector(\'button.v28-close\')&&this.parentElement.parentElement.querySelector(\'button.v28-close\').click()" style="margin-top:16px;padding:10px 24px;border:1px solid #5a3a1a;border-radius:6px;background:#6B1A0A;color:#e8dcc8;font-size:13px;cursor:pointer;font-family:inherit">닫기</button>';
       if(score>=14)sfxComplete28();

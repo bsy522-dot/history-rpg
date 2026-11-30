@@ -253,6 +253,14 @@ function addAch(id){
 // Track viewed features
 var viewed31={astro:new Set(),weapon:new Set(),envoy:new Set(),terrain:new Set(),myth:new Set(),timeline:false,skill:new Set(),civ:false};
 
+// 패널을 실제로 열었을 때만 '열람'으로 센다 (캔버스만 있고 탭이 없는 두 패널)
+function markOpen31(id){
+  if(id==='v31-timeline')viewed31.timeline=true;
+  else if(id==='v31-civindex')viewed31.civ=true;
+  else return;
+  checkAchievements();
+}
+
 function checkAchievements(){
   if(viewed31.astro.size>=12)addAch('v31_astro_master');
   if(viewed31.weapon.size>=10)addAch('v31_weapon_master');
@@ -768,7 +776,8 @@ function drawTimeline(cv){
     c.fillText(f.name,chartR+5,lastY+3);
   });
 
-  viewed31.timeline=true;checkAchievements();
+  // (2026-11-30) 그리는 것만으로는 '열람'이 아니다 — 패널이 만들어지는 로드 시점에 업적 3개가 자동 달성되던 버그.
+  //  열람 처리는 패널을 실제로 열 때 markOpen31()에서 한다.
 }
 
 function drawSkillTree(cv,selIdx){
@@ -905,7 +914,6 @@ function drawCivIndex(cv){
   c.fillStyle='#FFD700';c.font='bold 18px sans-serif';c.textAlign='center';c.textBaseline='alphabetic';
   c.fillText('종합 문명지수: '+total+'점 ('+tgrade+'등급)',W/2,H-20);
 
-  viewed31.civ=true;checkAchievements();
 }
 
 // ===== PANEL BUILDERS =====
@@ -1122,7 +1130,7 @@ function buildPanels(){
       btn.textContent=b.label;
       btn.onclick=function(){
         var p=document.getElementById(b.id);
-        if(p){p.classList.add('on');sfxNav31()}
+        if(p){p.classList.add('on');sfxNav31();markOpen31(b.id)}
       };
       navBar.appendChild(btn);
     });
@@ -1142,7 +1150,7 @@ document.addEventListener('keydown',function(e){
     var p=document.getElementById(id);
     if(p){
       if(p.classList.contains('on')){p.classList.remove('on');sfxClose31()}
-      else{p.classList.add('on');sfxNav31()}
+      else{p.classList.add('on');sfxNav31();markOpen31(id)}
     }
   }
 });
@@ -1158,7 +1166,7 @@ function checkUrlParams(){
   var open=params.get('open');
   if(open&&openMap[open]){
     var p=document.getElementById(openMap[open]);
-    if(p)setTimeout(function(){p.classList.add('on')},500);
+    if(p)setTimeout(function(){p.classList.add('on');markOpen31(openMap[open])},500);
   }
 }
 

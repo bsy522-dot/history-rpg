@@ -731,7 +731,7 @@ function openQuizLeague(){
  var p=document.getElementById('v24-league-panel');
  if(!p){
   p=document.createElement('div');p.id='v24-league-panel';p.className='v24-panel';
-  p.innerHTML='<div class="league-wrap"><h2>\u{1F3C6} 퀵즈 리그 실력 트래커</h2><p class="v24-sub">누적 퀵즈 성적 분석 + v24 15문항</p><canvas id="v24-league-canvas" width="600" height="380"></canvas><div class="league-stats" id="v24-league-stats"></div><div id="v24-quiz-area24"></div><button class="mk-btn" style="display:block;margin:12px auto;border-color:#FFD700;color:#FFD700" onclick="startQuiz24()">\u{1F4DD} v24 퀵즈 시작 (15문항)</button><button class="v24-close" onclick="closeQuizLeague()">닫기</button></div>';
+  p.innerHTML='<div class="league-wrap"><h2>\u{1F3C6} 퀴즈 리그 실력 트래커</h2><p class="v24-sub">누적 퀴즈 성적 분석 + v24 15문항</p><canvas id="v24-league-canvas" width="600" height="380"></canvas><div class="league-stats" id="v24-league-stats"></div><div id="v24-quiz-area24"></div><button class="mk-btn" style="display:block;margin:12px auto;border-color:#FFD700;color:#FFD700" onclick="startQuiz24()">\u{1F4DD} v24 퀴즈 시작 (15문항)</button><button class="v24-close" onclick="closeQuizLeague()">닫기</button></div>';
   document.body.appendChild(p);
  }
  p.classList.add('on');
@@ -745,10 +745,10 @@ function renderLeague(){
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a0814';ctx.fillRect(0,0,W,H);
  var history=JSON.parse(localStorage.getItem('krpg_v24_quiz_history')||'[]');
  ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillStyle='#5FA0FF';
- ctx.fillText('퀵즈 실력 추이 (최근 20회)',W/2,24);
+ ctx.fillText('퀴즈 실력 추이 (최근 20회)',W/2,24);
  if(history.length===0){
   ctx.font='13px sans-serif';ctx.fillStyle='#5a5a6a';
-  ctx.fillText('아직 퀵즈 기록이 없습니다',W/2,H/2);
+  ctx.fillText('아직 퀴즈 기록이 없습니다',W/2,H/2);
  }else{
   var last20=history.slice(-20);
   var lineY=50,lineH=H-100;
@@ -815,7 +815,7 @@ function startQuiz24(){
 function renderQuiz24Item(idx,score,area){
  if(!area)area=document.getElementById('v24-quiz-area24');if(!area)return;
  if(idx>=QUIZ24.length){
-  area.innerHTML='<div style="text-align:center;padding:20px"><p style="font-size:18px;color:#FFD700;margin-bottom:12px">퀵즈 완료!</p><p style="font-size:14px;color:#c4956a">'+score+'/'+QUIZ24.length+'문 정답 ('+Math.round(score/QUIZ24.length*100)+'%)</p></div>';
+  area.innerHTML='<div style="text-align:center;padding:20px"><p style="font-size:18px;color:#FFD700;margin-bottom:12px">퀴즈 완료!</p><p style="font-size:14px;color:#c4956a">'+score+'/'+QUIZ24.length+'문 정답 ('+Math.round(score/QUIZ24.length*100)+'%)</p></div>';
   var st=JSON.parse(localStorage.getItem('krpg_stats')||'{}');
   st.quizOk=(st.quizOk||0)+score;localStorage.setItem('krpg_stats',JSON.stringify(st));
   var history=JSON.parse(localStorage.getItem('krpg_v24_quiz_history')||'[]');
@@ -855,7 +855,7 @@ var ACH24=[
  {id:'title_viewer',name:'작위 탐색자',desc:'칭호/작위 시스템 열람'},
  {id:'supply_viewer',name:'보급관',desc:'군량/보급 관리 열람'},
  {id:'supply_resupply',name:'보급 완료',desc:'보급품 보급 실행'},
- {id:'league_viewer',name:'퀵즈 리그 참가',desc:'퀵즈 리그 열람'}
+ {id:'league_viewer',name:'퀴즈 리그 참가',desc:'퀴즈 리그 열람'}
 ];
 
 function checkAch24(id){

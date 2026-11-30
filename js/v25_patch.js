@@ -828,7 +828,7 @@ function openQuiz25(){
  var p=document.getElementById('v25-quiz-panel');
  if(!p){
   p=document.createElement('div');p.id='v25-quiz-panel';p.className='v25-panel';
-  p.innerHTML='<h2>📝 한국사 퀵즈 v25</h2><p class="v25-sub">15문항 — 고조선/부여/삼국시대 심화</p><div id="v25-quiz-area" style="max-width:500px;margin:0 auto;text-align:center;padding:20px"></div><button class="v25-close" onclick="closeQuiz25()">닫기 (ESC)</button>';
+  p.innerHTML='<h2>📝 한국사 퀴즈 v25</h2><p class="v25-sub">15문항 — 고조선/부여/삼국시대 심화</p><div id="v25-quiz-area" style="max-width:500px;margin:0 auto;text-align:center;padding:20px"></div><button class="v25-close" onclick="closeQuiz25()">닫기 (ESC)</button>';
   document.body.appendChild(p);
  }
  quiz25State={idx:0,score:0,done:false};
@@ -885,7 +885,7 @@ function appendNavButtons25(){
   {label:'🏛️건축',fn:'openArchGuide'},
   {label:'⛏️광산',fn:'openMineSim'},
   {label:'📈전투력',fn:'openHeroPower'},
-  {label:'📝퀵즈v25',fn:'openQuiz25'}
+  {label:'📝퀴즈v25',fn:'openQuiz25'}
  ];
  btns.forEach(function(b){
   var btn=document.createElement('button');
