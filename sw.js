@@ -1,4 +1,4 @@
-const CACHE='krpg-v34c';
+const CACHE='krpg-v34d';
 const PRECACHE=[
   './index.html','./korean-rpg-v7.html','./manifest.json','./hub-back.js',
   './js/config.js','./js/audio.js','./js/story.js','./js/engine.js',
