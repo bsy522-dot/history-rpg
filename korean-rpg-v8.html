@@ -560,6 +560,7 @@
     const errMsg = document.getElementById('v8-error-msg');
     const loadEl = document.getElementById('v8-loading');
     let reported = false;
+    let reportedKind = null;
 
     // 진단 컨텍스트 수집기 — show() 호출 시점의 게임 상태 첨부
     function _collectDiagContext() {
@@ -657,7 +658,16 @@
     });
 
     window.__v8ShowError = show;
-    window.__v8HideLoading = () => { if (loadEl) loadEl.style.display = 'none'; };
+    window.__v8HideLoading = () => {
+      if (loadEl) loadEl.style.display = 'none';
+      // 느린 첫 접속에서 10초 경고가 먼저 떴어도 실제 로딩이 끝나면 경고를 걷는다
+      // (예전엔 경고가 남아 게임 위를 덮었다 — 2026-12-05)
+      if (reportedKind === 'loading') {
+        errEl.classList.remove('v8-visible');
+        reported = false;
+        reportedKind = null;
+      }
+    };
     window.__v8SetLoadingMsg = (m) => {
       const el = document.getElementById('v8-loading-msg');
       if (el) el.textContent = m;
@@ -669,6 +679,7 @@
     setTimeout(() => {
       if (reported) return;
       if (!loadEl || loadEl.style.display === 'none') return;
+      reportedKind = 'loading';
       const last = window.__v8LastLoadingMsg || '(메시지 없음 — 모듈조차 로드 안 됨)';
       show(
         '⏳ 10초 이상 로딩 중입니다.\n\n' +
@@ -1010,14 +1021,12 @@ async function startEpisode(epId) {
 }
 
 // ── Scene: Dialogue ──────────────────────────────
-async function playDialogueScene(scene) {
-  setMode('dialogue');
-  window.__v8CurrentScene = 'dialogue:' + (scene.id || '?');
-  window.__lastTrigger = 'playDialogueScene:start';
-  // 3D 씬에 콘텐츠가 없을 때(오프닝 등) 배경 오버레이 표시
-  const has3D = State.scene && State.scene.children.some(
-    c => c.type !== 'AmbientLight' && c.type !== 'DirectionalLight' && c.type !== 'HemisphereLight'
-  );
+// 3D 씬에 콘텐츠가 없을 때(오프닝·에피소드 첫 시네마틱 등) 배경 오버레이를 만든다.
+// 대화 씬과 시네마틱 씬이 함께 쓴다 — 시네마틱에 이게 없어 EP.2 첫 화면이 빈 검은 화면이던 결함(2026-12-05).
+function makeSceneBackdrop(scene) {
+  // 카메라(택티컬·분대·캐릭터 3대)도 scene 자식으로 붙어 있어 예전 검사는 늘 '내용 있음'으로 봤다 —
+  // 그래서 오프닝 배경이 한 번도 안 떴고 EP.2 첫 화면이 빈 검은 화면이었다(2026-12-05). 카메라·조명은 뺀다.
+  const has3D = !!State.scene && State.scene.children.some(c => !c.isCamera && !c.isLight);
   let dlgBg = null;
   if (!has3D) {
     dlgBg = document.createElement('div');
@@ -1107,6 +1116,14 @@ async function playDialogueScene(scene) {
 
     document.body.appendChild(dlgBg);
   }
+  return dlgBg;
+}
+
+async function playDialogueScene(scene) {
+  setMode('dialogue');
+  window.__v8CurrentScene = 'dialogue:' + (scene.id || '?');
+  window.__lastTrigger = 'playDialogueScene:start';
+  const dlgBg = makeSceneBackdrop(scene);
   await new Promise((resolve) => {
     const runner = new DialogueRunner(scene.lines || [], resolve);
     runner.start();
@@ -2464,6 +2481,7 @@ async function playCinematicScene(scene) {
   const subEl = document.getElementById('v8-cine-sub');
   const skipBtn = document.getElementById('v8-cine-skip');
 
+  const cineBg = makeSceneBackdrop(scene);
   narrEl.textContent = scene.narration || '';
   subEl.textContent = scene.subNarration || '';
   cine.classList.add('v8-visible');
@@ -2472,7 +2490,12 @@ async function playCinematicScene(scene) {
   requestAnimationFrame(() => box.classList.add('v8-show'));
 
   await new Promise(resolve => {
+    let done = false;
     const onSkip = () => {
+      // 버튼으로 넘긴 뒤 10초 타이머가 다음 시네마틱을 닫아 버리지 않게 한 번만
+      if (done) return;
+      done = true;
+      clearTimeout(autoTimer);
       skipBtn.removeEventListener('click', onSkip);
       cine.classList.remove('v8-visible');
       box.classList.remove('v8-show');
@@ -2480,8 +2503,9 @@ async function playCinematicScene(scene) {
     };
     skipBtn.addEventListener('click', onSkip);
     // 자동 진행 (10초)
-    setTimeout(onSkip, 10000);
+    const autoTimer = setTimeout(onSkip, 10000);
   });
+  if (cineBg) cineBg.remove();
 
   if (wasLocked) GameState.switcher.setLockMode(wasLocked);
 }

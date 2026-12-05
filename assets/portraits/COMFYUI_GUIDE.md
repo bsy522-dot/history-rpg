@@ -129,7 +129,7 @@ modern clothing, hanbok joseon, modern hairstyle
 
 ---
 
-## 4. 권장 배치 순서 (병석님 우선순위)
+## 4. 권장 배치 순서 (우선순위)
 
 | Phase | 묶음 | 캐릭터 | 권장 작업 시점 |
 |---|---|---|---|

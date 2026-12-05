@@ -658,7 +658,7 @@ var d=new Date();
 ctx.fillStyle='#5a5a6a';
 ctx.font='9px sans-serif';
 ctx.textAlign='center';
-ctx.fillText('PRIME Holdings © 2026 | '+d.getFullYear()+'-'+(''+(d.getMonth()+1)).padStart(2,'0')+'-'+(''+ d.getDate()).padStart(2,'0'),300,360);
+ctx.fillText('한국사 영웅전 © 2026 | '+d.getFullYear()+'-'+(''+(d.getMonth()+1)).padStart(2,'0')+'-'+(''+ d.getDate()).padStart(2,'0'),300,360);
 
 trackV12('share_generated',true);
 }
